@@ -1,0 +1,71 @@
+<mxfile host="app.diagrams.net" pages="2">
+  <diagram name="Страница-1" id="4O-S3XaWLzYT6paE6LxB">
+    <mxGraphModel dx="1414" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ctx_user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#ffffff;fontSize=13;arcSize=10;" value="&lt;b&gt;Пользователь / Клиент&lt;/b&gt;&lt;br&gt;&lt;br&gt;Просматривает каталог товаров, оформляет заказы и проверяет уведомления" vertex="1">
+          <mxGeometry height="130" width="240" x="440" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx_system" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#ffffff;fontSize=13;arcSize=8;" value="&lt;b&gt;Система заказов и каталога&lt;br&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Микросервисная система для управления каталогом товаров, оформления заказов и рассылки уведомлений" vertex="1">
+          <mxGeometry height="150" width="300" x="410" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx_edge1" edge="1" parent="1" source="ctx_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#444444;strokeWidth=2;fontSize=11;fontColor=#333333;endArrow=block;endFill=1;" target="ctx_system" value="Отправляет HTTP REST запросы&lt;br&gt;[JSON / HTTP]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Страница-2" id="P2dzgbhngnq15_jHd3-5">
+    <mxGraphModel dx="1414" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cnt_user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#ffffff;fontSize=13;arcSize=10;" value="&lt;b&gt;Пользователь / Клиент&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Отправляет запросы через curl / HTTP-клиент" vertex="1">
+          <mxGeometry height="110" width="240" x="450" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cnt_boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#666666;dashed=1;dashPattern=8 8;verticalAlign=top;align=left;spacingLeft=15;spacingTop=10;fontSize=13;fontStyle=1;fontColor=#333333;" value="Docker Compose Network (finalproj)" vertex="1">
+          <mxGeometry height="530" width="1020" x="60" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="cnt_catalog" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#ffffff;fontSize=12;arcSize=8;" value="&lt;b&gt;CatalogService&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Отдаёт список товаров («Кофе», «Сэндвич») и цены (GET /items)" vertex="1">
+          <mxGeometry height="130" width="250" x="100" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="cnt_order" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#ffffff;fontSize=12;arcSize=8;" value="&lt;b&gt;OrderService&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Создаёт заказы, считает сумму, сохраняет в БД и отправляет уведомления (POST/GET /orders)" vertex="1">
+          <mxGeometry height="130" width="250" x="445" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="cnt_notif" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#ffffff;fontSize=12;arcSize=8;" value="&lt;b&gt;NotificationService&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Принимает и хранит уведомления о созданных заказах (GET /notifications)" vertex="1">
+          <mxGeometry height="130" width="250" x="790" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="cnt_db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#ffffff;fontSize=12;" value="&lt;b&gt;PostgreSQL Database&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Хранит таблицу заказов (персистентный том db_data)" vertex="1">
+          <mxGeometry height="140" width="230" x="455" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="e_u_cat" edge="1" parent="1" source="cnt_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;strokeWidth=1.5;fontSize=11;endArrow=block;endFill=1;" target="cnt_catalog" value="GET /items&lt;br&gt;[HTTP:8081]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="225" y="125" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_u_ord" edge="1" parent="1" source="cnt_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;strokeWidth=1.5;fontSize=11;endArrow=block;endFill=1;" target="cnt_order" value="POST/GET /orders&lt;br&gt;[HTTP:8082]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_u_not" edge="1" parent="1" source="cnt_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;strokeWidth=1.5;fontSize=11;endArrow=block;endFill=1;" target="cnt_notif" value="GET /notifications&lt;br&gt;[HTTP:8083]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="915" y="125" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ord_cat" edge="1" parent="1" source="cnt_order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;strokeWidth=1.5;fontSize=11;endArrow=block;endFill=1;" target="cnt_catalog" value="Запрос товара&lt;br&gt;[HTTP / JSON]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ord_not" edge="1" parent="1" source="cnt_order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;strokeWidth=1.5;fontSize=11;endArrow=block;endFill=1;" target="cnt_notif" value="Отправка уведомления&lt;br&gt;[HTTP / JSON]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ord_db" edge="1" parent="1" source="cnt_order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#444444;strokeWidth=1.5;fontSize=11;endArrow=block;endFill=1;" target="cnt_db" value="Чтение и запись заказов&lt;br&gt;[JDBC / TCP:5432]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
